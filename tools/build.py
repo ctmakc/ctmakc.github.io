@@ -91,7 +91,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 .bar{display:none}
 @media(max-width:819px){.bar{display:block;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:6px 20px max(6px,env(safe-area-inset-bottom));background:var(--arrival-stock);border-top:1px solid var(--document-rule);transform:translateY(105%);visibility:hidden;transition:transform .3s var(--out),visibility .3s}
-.bar.on{transform:none;visibility:visible}.bar a{display:flex;justify-content:center;margin:0;min-height:48px}footer{padding-bottom:80px}}
+.bar.on{transform:none;visibility:visible}.bar a{display:flex;justify-content:center;margin:0;min-height:48px}footer{padding-bottom:58px}}
 @media(min-width:820px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:34px 0 72px}.fan a{flex-basis:36%;margin-right:-20%}
 .books{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}section{padding-bottom:68px}
 .group{display:grid;grid-template-columns:4fr 8fr;gap:24px}.group h3{padding-top:10px;font-size:24px}}
