@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Innova Publishing</title>
+<meta name="description" content="This address has no page.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/barlow-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";src:url("/assets/fonts/atkinson-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("/assets/fonts/atkinson-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url("/assets/fonts/barlow-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url("/assets/fonts/barlow-semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--arrival-stock:#F2F8F7;--deep-ink:#1B1F1E;--quiet-ink:#56605D;--tide-mark:#00D2B4;--document-rule:#CFD9D6;--link-ink:#136657;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--arrival-stock);color:var(--deep-ink);font:400 17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+a{color:var(--link-ink);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--link-ink);outline-offset:4px}
+h1,h2,h3,.mast,.go{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+.mast{display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:19px;font-weight:600}
+.mast a{color:var(--deep-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.mast nav{display:flex;gap:22px;font-weight:500;font-size:17px}
+.mast nav a:hover{color:var(--link-ink);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:14px 0 44px;overflow:hidden}
+h1{font-weight:600;font-size:clamp(36px,5.2vw,64px);line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
+.lead{margin-top:16px;max-width:46ch;color:var(--quiet-ink);font-size:18px}
+.go{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 24px;background:var(--tide-mark);color:var(--deep-ink);font-weight:600;font-size:20px;text-decoration:none;transition:background-color .2s}
+.go:hover{background:#19dcc1}
+.fan{display:flex;padding-left:2px}
+.fan a{flex:0 0 34%;margin-right:-17.5%;box-shadow:-6px 0 18px rgba(15,30,27,.24);animation:deal .8s var(--out) both;animation-delay:calc(var(--i)*70ms);transition:translate .35s var(--out)}
+.fan a:last-child{margin-right:0}
+.fan img{display:block;width:100%;height:auto}
+.fan a:hover,.fan a:focus-visible{translate:0 -10px}
+@keyframes deal{from{transform:translateX(calc(var(--i)*-46%))}}
+section{padding:0 0 44px}
+h2{font-weight:600;font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:14px}
+h3{font-weight:600;font-size:22px;line-height:1.2;margin-bottom:6px}
+ul{list-style:none;padding:0}
+.books{border-top:1px solid var(--document-rule)}
+.books a{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;height:100%;padding:12px 0;border-bottom:1px solid var(--document-rule);color:inherit;text-decoration:none}
+.books img{display:block;width:44px;height:66px;object-fit:cover;object-position:top;transition:transform .3s var(--out)}
+.books b,.refs b{display:block;font:600 20px/1.2 "Barlow Semi Condensed","Arial Narrow",sans-serif}
+.books a:hover b{color:var(--link-ink);text-decoration:underline;text-underline-offset:4px}
+.books a:hover img{transform:translateX(6px)}
+.books span span,.refs span{display:block;color:var(--quiet-ink);font-size:16px;line-height:1.4;margin-top:3px}
+.group{padding:20px 0 8px;border-top:1px solid var(--document-rule)}
+.refs a{display:block;padding:10px 0;text-decoration:none}
+.refs a:hover b{text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--document-rule);padding:20px 0 28px;color:var(--quiet-ink);font-size:16px}
+footer .w{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.bar{display:none}
+@media(max-width:819px){.bar{display:block;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:6px 20px max(6px,env(safe-area-inset-bottom));background:var(--arrival-stock);border-top:1px solid var(--document-rule);transform:translateY(105%);visibility:hidden;transition:transform .3s var(--out),visibility .3s}
+.bar.on{transform:none;visibility:visible}.bar a{display:flex;justify-content:center;margin:0;min-height:48px}footer{padding-bottom:80px}}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:34px 0 72px}.fan a{flex-basis:36%;margin-right:-20%}
+.books{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}section{padding-bottom:68px}
+.group{display:grid;grid-template-columns:4fr 8fr;gap:24px}.group h3{padding-top:10px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><header class="w mast"><a href="/">Innova Publishing</a></header>
+<main class="w"><div class="hero"><div><h1>This address has no page</h1><p class="lead">The books and tables are all listed on the main page.</p><a class="go" href="/">See the full list</a></div><div class="fan"><a href="/innova-publishing/immigration-through-business/" style="--i:0"><img src="/assets/covers/guide-08-immigration-en.webp" width="400" height="600" alt="Cover: Immigration Through Business" fetchpriority=high></a><a href="/innova-publishing/starting-a-business-in-canada-from-idea-to-first-contract/" style="--i:1"><img src="/assets/covers/guide-04-canada-biz-en.webp" width="400" height="600" alt="Cover: Starting a Business in Canada"></a><a href="/innova-publishing/the-uae-and-dubai-zero-taxes-free-zones-and-life-as-an-entrepreneur/" style="--i:2"><img src="/assets/covers/guide-12-uae-en.webp" width="400" height="600" alt="Cover: The UAE and Dubai"></a><a href="/innova-publishing/portugal-nhr-tech-visa-and-life-under-the-atlantic-sun/" style="--i:3"><img src="/assets/covers/guide-13-portugal-en.webp" width="400" height="600" alt="Cover: Portugal: Tax Regime and Tech Visa"></a><a href="/innova-publishing/digital-nomad-taxes-banks-jurisdictions/" style="--i:4"><img src="/assets/covers/guide-10-digital-nomad-en.webp" width="400" height="600" alt="Cover: Digital Nomad 2027"></a></div></div></main></body></html>
