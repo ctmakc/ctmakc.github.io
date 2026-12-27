@@ -164,3 +164,9 @@ LANGS = ("company-structure-tax-tables", "offshore-jurisdiction-comparisons", "c
 urls = [HOST+"/"] + [f"{HOST}/{s}/{l}" for _, g in REFS for s, _, _ in g for l in (("", "ru/", "uk/") if s in LANGS else ("",))]
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\nSitemap: {HOST}{BOOKS_BASE}sitemap.xml\n")
+
+# llms.txt: the same two lists as plain text for AI readers
+(ROOT/"llms.txt").write_text("# Innova Publishing\n\n> " + DESC + "\n\n## Books\n\n"
+    + "".join(f"- [{t}]({HOST}{BOOKS_BASE}{b}/): {d}\n" for b, _, t, d in BOOKS)
+    + "".join(f"\n## {g}\n\n" + "".join(f"- [{t}]({HOST}/{r}/): {d}\n" for r, t, d in rows) for g, rows in REFS)
+    + f"\n## About\n\n- [Author]({HOST}{BOOKS_BASE}author/)\n- [Book catalog]({HOST}{BOOKS_BASE})\n", encoding="utf-8")
