@@ -41,7 +41,7 @@ REFS = [
 ]
 HERO = ["guide-08-immigration-en","guide-04-canada-biz-en","guide-12-uae-en","guide-13-portugal-en","guide-10-digital-nomad-en"]
 e = html.escape
-TITLE = "Free Business Guides and Open Reference Tables · Innova Publishing"
+TITLE = "Free Business Guides and Open Tables · Innova Publishing"
 DESC = f"{len(BOOKS)} free books and {sum(len(g[1]) for g in REFS)} open reference pages on starting a company, taxes, grants, MSB registration in Canada, banking checks and websites."
 
 CSS = """
@@ -113,15 +113,24 @@ cover = {b[1]: b for b in BOOKS}
 fan = "".join(f'<a href="{BOOKS_BASE}{cover[c][0]}/" style="--i:{i}"><img src="/assets/covers/{c}.webp" width="400" height="600" alt="Cover: {e(cover[c][2])}"{" fetchpriority=high" if i==0 else ""}></a>' for i, c in enumerate(HERO))
 books = "".join(f'<li><a href="{BOOKS_BASE}{s}/"><img src="/assets/covers/{c}.webp" width="44" height="66" alt="" loading="lazy"><span><b>{e(t)}</b><span>{e(d)}</span></span></a></li>\n' for s, c, t, d in BOOKS)
 refs = "".join(f'<div class="group"><h3>{e(g)}</h3><ul class="refs">' + "".join(f'<li><a href="/{s}/"><b>{e(t)}</b><span>{e(d)}</span></a></li>' for s, t, d in items) + "</ul></div>\n" for g, items in REFS)
-ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Free business guides and open reference tables","url":HOST+"/","description":DESC,"inLanguage":"en",
+ORG = {"@type":"Organization","@id":HOST+"/#organization","name":"Innova Publishing","url":HOST+"/","logo":HOST+"/assets/logo.png",
+       "sameAs":["https://github.com/ctmakc","https://t.me/innovapublishing"]}
+SITE = {"@type":"WebSite","@id":HOST+"/#website","name":"Innova Publishing","url":HOST+"/","inLanguage":"en","publisher":{"@id":HOST+"/#organization"}}
+page_ld = {"@type":"CollectionPage","isPartOf":{"@id":HOST+"/#website"},"name":"Free business guides and open reference tables","url":HOST+"/","description":DESC,"inLanguage":"en",
       "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"url":u} for i,(n,u) in enumerate(
         [(t,f"{HOST}{BOOKS_BASE}{s}/") for s,_,t,_ in BOOKS]+[(t,f"{HOST}/{s}/") for _,g in REFS for s,t,_ in g])]}}
+ld = {"@context":"https://schema.org","@graph":[ORG, SITE, page_ld]}
 extra = f"""<link rel="canonical" href="{HOST}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{HOST}/">
 <meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="{e(DESC)}">
-<meta property="og:image" content="{HOST}{BOOKS_BASE}assets/tvorez-en/cover.jpg">
+<meta property="og:site_name" content="Innova Publishing">
+<meta property="og:image" content="{HOST}/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free business guides and open reference tables, Innova Publishing">
+<meta name="twitter:card" content="summary_large_image">
 """
 page = head(TITLE, DESC, extra) + f"""<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="{BOOKS_BASE}assets/site.css">
@@ -150,6 +159,8 @@ page = head(TITLE, DESC, extra) + f"""<script type="application/ld+json">{json.d
 <body><header class="w mast"><a href="/">Innova Publishing</a></header>
 <main class="w"><div class="hero"><div><h1>This address has no page</h1><p class="lead">The books and tables are all listed on the main page.</p><a class="go" href="/">See the full list</a></div><div class="fan">{fan}</div></div></main></body></html>
 """)
-urls = [HOST+"/"] + [f"{HOST}/{s}/" for _, g in REFS for s, _, _ in g]
+# reference pages that also have /ru/ and /uk/ versions
+LANGS = ("company-structure-tax-tables", "offshore-jurisdiction-comparisons", "corporate-kyc-kyb-checklist")
+urls = [HOST+"/"] + [f"{HOST}/{s}/{l}" for _, g in REFS for s, _, _ in g for l in (("", "ru/", "uk/") if s in LANGS else ("",))]
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\nSitemap: {HOST}{BOOKS_BASE}sitemap.xml\n")
